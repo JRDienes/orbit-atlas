@@ -1,5 +1,5 @@
 # Orbit Atlas — Nightly Performance Audit
-**Date:** 2026-11-29
+**Date:** 2026-11-30
 **URL:** https://orbit-atlas.vercel.app/
 **Mode:** Desktop (Lighthouse 13.6.0)
 
@@ -9,7 +9,7 @@
 
 | Category | Score | Trend |
 |---|---|---|
-| Performance | 68 ⚠️ |  ↑3 |
+| Performance | 60 ⚠️ |  ↓8 |
 | Accessibility | 68 ⚠️ |  → |
 | Best Practices | 100 ✅ |  → |
 | SEO | 100 ✅ |  → |
@@ -20,12 +20,12 @@
 
 | Metric | Value | Rating | Trend |
 |---|---|---|---|
-| First Contentful Paint (FCP) | 0.3 s | Good ✅ |  ↓68ms faster |
-| Largest Contentful Paint (LCP) | 0.3 s | Good ✅ |  ↓68ms faster |
-| Total Blocking Time (TBT) | 570 ms | Poor ❌ |  ↓1007ms faster |
-| Cumulative Layout Shift (CLS) | 0.003 | Good ✅ |  → |
-| Speed Index | 3.4 s | Poor ❌ | |
-| Time to Interactive (TTI) | 1.6 s | Good ✅ |  ↓946ms faster |
+| First Contentful Paint (FCP) | 0.3 s | Good ✅ |  → |
+| Largest Contentful Paint (LCP) | 0.3 s | Good ✅ |  → |
+| Total Blocking Time (TBT) | 1,640 ms | Poor ❌ |  ↑1072ms slower |
+| Cumulative Layout Shift (CLS) | 0.005 | Good ✅ |  → |
+| Speed Index | 9.2 s | Poor ❌ | |
+| Time to Interactive (TTI) | 25.2 s | Poor ❌ |  ↑23634ms slower |
 | Interaction to Next Paint (INP) | N/A |  | |
 
 ---
@@ -34,11 +34,11 @@
 
 | Metric | Value |
 |---|---|
-| JS Execution Time | 1.1 s |
-| Main Thread Work | 7.1 s |
+| JS Execution Time | 1.9 s |
+| Main Thread Work | 40.2 s |
 | DOM Size | N/A |
-| Total Page Weight | Total size was 2,241 KiB |
-| Network Requests | 65 |
+| Total Page Weight | Total size was 2,247 KiB |
+| Network Requests | 72 |
 
 ---
 
@@ -47,14 +47,14 @@
 | Resource Type | Transfer Size |
 |---|---|
 | Image | 1151 KB |
-| Fetch | 773 KB |
+| Fetch | 778 KB |
 | Script | 305 KB |
 | Other | 9 KB |
 | Stylesheet | 1 KB |
 | Document | 1 KB |
 | Manifest | 1 KB |
 | Preflight | 0 KB |
-| **Total** | **2241 KB** |
+| **Total** | **2247 KB** |
 
 ---
 
@@ -72,9 +72,15 @@
 
 ### 1. [HIGH] TBT
 
-Total Blocking Time is 570 ms. Break large `postMessage` payloads from the satellite worker into smaller chunks so the main thread is never blocked > 50 ms.
+Total Blocking Time is 1,640 ms. Break large `postMessage` payloads from the satellite worker into smaller chunks so the main thread is never blocked > 50 ms.
 
 **Files:** `orbit-atlas-web/src/satWorker.js`
+
+### 2. [HIGH] TTI
+
+Time to Interactive is 25.2 s. Defer satellite worker initialization until after first paint; show the loading overlay immediately to unblock the main thread.
+
+**Files:** `orbit-atlas-web/src/App.js, orbit-atlas-web/src/satWorker.js`
 
 ---
 
