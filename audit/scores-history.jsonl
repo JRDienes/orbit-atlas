@@ -86,3 +86,4 @@
 {"date":"2026-12-09","performance":0.6,"accessibility":0.68,"bestPractices":1,"seo":1,"fcp":600.2284999999999,"lcp":600.2284999999999,"tbt":3695.500000000001,"cls":0.003697052250240785,"tti":26877.9285,"totalBytes":2304385}
 {"date":"2026-12-10","performance":0.62,"accessibility":0.68,"bestPractices":1,"seo":1,"fcp":321.765,"lcp":321.765,"tbt":1098.4999999999995,"cls":0.003577966428800747,"tti":5142.965,"totalBytes":2300037}
 {"date":"2026-12-12","performance":0.6,"accessibility":0.68,"bestPractices":1,"seo":1,"fcp":350.45480000000003,"lcp":350.45480000000003,"tbt":3791.5,"cls":0.0035537335281498996,"tti":27445.247600000002,"totalBytes":2304383}
+{"date":"2026-12-12","performance":0.6,"accessibility":0.68,"bestPractices":1,"seo":1,"fcp":437.4565,"lcp":437.4565,"tbt":1629.4999999999989,"cls":0.003657214276162059,"tti":12120.5065,"totalBytes":2302088}
