@@ -9,7 +9,7 @@
 
 | Category | Score | Trend |
 |---|---|---|
-| Performance | 79 ⚠️ |  ↑19 |
+| Performance | 61 ⚠️ |  ↓18 |
 | Accessibility | 68 ⚠️ |  → |
 | Best Practices | 100 ✅ |  → |
 | SEO | 100 ✅ |  → |
@@ -20,12 +20,12 @@
 
 | Metric | Value | Rating | Trend |
 |---|---|---|---|
-| First Contentful Paint (FCP) | 0.9 s | Good ✅ |  ↑598ms slower |
-| Largest Contentful Paint (LCP) | 0.9 s | Good ✅ |  ↑598ms slower |
-| Total Blocking Time (TBT) | 330 ms | Needs Improvement ⚠️ |  ↓1172ms faster |
+| First Contentful Paint (FCP) | 0.4 s | Good ✅ |  ↓458ms faster |
+| Largest Contentful Paint (LCP) | 0.4 s | Good ✅ |  ↓458ms faster |
+| Total Blocking Time (TBT) | 1,260 ms | Poor ❌ |  ↑928ms slower |
 | Cumulative Layout Shift (CLS) | 0.002 | Good ✅ |  → |
-| Speed Index | 2.5 s | Poor ❌ | |
-| Time to Interactive (TTI) | 3.9 s | Needs Improvement ⚠️ |  ↓24305ms faster |
+| Speed Index | 9.6 s | Poor ❌ | |
+| Time to Interactive (TTI) | 28.5 s | Poor ❌ |  ↑24667ms slower |
 | Interaction to Next Paint (INP) | N/A |  | |
 
 ---
@@ -34,11 +34,11 @@
 
 | Metric | Value |
 |---|---|
-| JS Execution Time | 0.9 s |
-| Main Thread Work | 4.9 s |
+| JS Execution Time | 1.4 s |
+| Main Thread Work | 42.6 s |
 | DOM Size | N/A |
-| Total Page Weight | Total size was 2,244 KiB |
-| Network Requests | 65 |
+| Total Page Weight | Total size was 2,249 KiB |
+| Network Requests | 72 |
 
 ---
 
@@ -47,14 +47,14 @@
 | Resource Type | Transfer Size |
 |---|---|
 | Image | 1151 KB |
-| Fetch | 775 KB |
+| Fetch | 781 KB |
 | Script | 305 KB |
 | Other | 9 KB |
 | Stylesheet | 1 KB |
 | Document | 1 KB |
 | Manifest | 1 KB |
 | Preflight | 0 KB |
-| **Total** | **2244 KB** |
+| **Total** | **2249 KB** |
 
 ---
 
@@ -72,13 +72,13 @@
 
 ### 1. [HIGH] TBT
 
-Total Blocking Time is 330 ms. Break large `postMessage` payloads from the satellite worker into smaller chunks so the main thread is never blocked > 50 ms.
+Total Blocking Time is 1,260 ms. Break large `postMessage` payloads from the satellite worker into smaller chunks so the main thread is never blocked > 50 ms.
 
 **Files:** `orbit-atlas-web/src/satWorker.js`
 
 ### 2. [HIGH] TTI
 
-Time to Interactive is 3.9 s. Defer satellite worker initialization until after first paint; show the loading overlay immediately to unblock the main thread.
+Time to Interactive is 28.5 s. Defer satellite worker initialization until after first paint; show the loading overlay immediately to unblock the main thread.
 
 **Files:** `orbit-atlas-web/src/App.js, orbit-atlas-web/src/satWorker.js`
 
