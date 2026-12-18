@@ -1,5 +1,5 @@
 # Orbit Atlas — Nightly Performance Audit
-**Date:** 2026-12-17
+**Date:** 2026-12-18
 **URL:** https://orbit-atlas.vercel.app/
 **Mode:** Desktop (Lighthouse 13.9.0)
 
@@ -9,9 +9,9 @@
 
 | Category | Score | Trend |
 |---|---|---|
-| Performance | 67 ⚠️ |  ↑6 |
-| Accessibility | 70 ⚠️ |  ↑2 |
-| Best Practices | 96 ✅ |  ↓4 |
+| Performance | 96 ✅ |  ↑29 |
+| Accessibility | 70 ⚠️ |  → |
+| Best Practices | 96 ✅ |  → |
 | SEO | 100 ✅ |  → |
 
 ---
@@ -20,12 +20,12 @@
 
 | Metric | Value | Rating | Trend |
 |---|---|---|---|
-| First Contentful Paint (FCP) | 0.4 s | Good ✅ |  → |
-| Largest Contentful Paint (LCP) | 1.6 s | Needs Improvement ⚠️ |  ↑1146ms slower |
-| Total Blocking Time (TBT) | 880 ms | Poor ❌ |  ↓376ms faster |
+| First Contentful Paint (FCP) | 0.3 s | Good ✅ |  ↓62ms faster |
+| Largest Contentful Paint (LCP) | 1.4 s | Needs Improvement ⚠️ |  ↓129ms faster |
+| Total Blocking Time (TBT) | 50 ms | Good ✅ |  ↓831ms faster |
 | Cumulative Layout Shift (CLS) | 0 | Good ✅ |  → |
-| Speed Index | 0.8 s | Good ✅ | |
-| Time to Interactive (TTI) | 1.7 s | Good ✅ |  ↓26850ms faster |
+| Speed Index | 0.4 s | Good ✅ | |
+| Time to Interactive (TTI) | 1.4 s | Good ✅ |  ↓242ms faster |
 | Interaction to Next Paint (INP) | N/A |  | |
 
 ---
@@ -34,10 +34,10 @@
 
 | Metric | Value |
 |---|---|
-| JS Execution Time | 1.0 s |
-| Main Thread Work | 1.9 s |
+| JS Execution Time | 0.2 s |
+| Main Thread Work | 0.3 s |
 | DOM Size | N/A |
-| Total Page Weight | Total size was 1,376 KiB |
+| Total Page Weight | Total size was 1,375 KiB |
 | Network Requests | 9 |
 
 ---
@@ -59,7 +59,7 @@
 | Stylesheet | 1 KB |
 | Document | 1 KB |
 | Manifest | 1 KB |
-| **Total** | **1376 KB** |
+| **Total** | **1375 KB** |
 
 ---
 
@@ -74,11 +74,11 @@
 
 > Read this file at the start of a session. Each item below maps to specific source files — pick the highest-priority unfixed item and implement it.
 
-### 1. [HIGH] TBT
+### 1. [HIGH] Bundle / Unused JS
 
-Total Blocking Time is 880 ms. Break large `postMessage` payloads from the satellite worker into smaller chunks so the main thread is never blocked > 50 ms.
+Est savings of 189 KiB potential savings from unused JavaScript. Tree-shake Three.js — import only `BufferGeometry`, `Points`, `PointsMaterial`, etc. instead of the full `three` package.
 
-**Files:** `orbit-atlas-web/src/satWorker.js`
+**Files:** `orbit-atlas-web/src/components/SatVisual.js, orbit-atlas-web/src/satWorker.js`
 
 ---
 
