@@ -1,5 +1,5 @@
 # Orbit Atlas — Nightly Performance Audit
-**Date:** 2026-12-20
+**Date:** 2026-12-21
 **URL:** https://orbit-atlas.vercel.app/
 **Mode:** Desktop (Lighthouse 13.9.1)
 
@@ -9,7 +9,7 @@
 
 | Category | Score | Trend |
 |---|---|---|
-| Performance | 95 ✅ |  → |
+| Performance | 96 ✅ |  ↑1 |
 | Accessibility | 70 ⚠️ |  → |
 | Best Practices | 96 ✅ |  → |
 | SEO | 100 ✅ |  → |
@@ -21,11 +21,11 @@
 | Metric | Value | Rating | Trend |
 |---|---|---|---|
 | First Contentful Paint (FCP) | 0.3 s | Good ✅ |  → |
-| Largest Contentful Paint (LCP) | 1.5 s | Needs Improvement ⚠️ |  → |
-| Total Blocking Time (TBT) | 20 ms | Good ✅ |  ↓80ms faster |
+| Largest Contentful Paint (LCP) | 1.4 s | Needs Improvement ⚠️ |  → |
+| Total Blocking Time (TBT) | 30 ms | Good ✅ |  → |
 | Cumulative Layout Shift (CLS) | 0 | Good ✅ |  → |
 | Speed Index | 0.4 s | Good ✅ | |
-| Time to Interactive (TTI) | 1.5 s | Good ✅ |  → |
+| Time to Interactive (TTI) | 1.4 s | Good ✅ |  → |
 | Interaction to Next Paint (INP) | N/A |  | |
 
 ---
@@ -35,7 +35,7 @@
 | Metric | Value |
 |---|---|
 | JS Execution Time | 0.2 s |
-| Main Thread Work | 0.3 s |
+| Main Thread Work | 0.5 s |
 | DOM Size | N/A |
 | Total Page Weight | Total size was 1,375 KiB |
 | Network Requests | 9 |
