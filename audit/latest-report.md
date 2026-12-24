@@ -1,5 +1,5 @@
 # Orbit Atlas — Nightly Performance Audit
-**Date:** 2026-12-23
+**Date:** 2026-12-24
 **URL:** https://orbit-atlas.vercel.app/
 **Mode:** Desktop (Lighthouse 13.9.1)
 
@@ -9,10 +9,10 @@
 
 | Category | Score | Trend |
 |---|---|---|
-| Performance | N/A |  |
-| Accessibility | N/A |  |
-| Best Practices | N/A |  |
-| SEO | N/A |  |
+| Performance | 95 ✅ |  |
+| Accessibility | 70 ⚠️ |  |
+| Best Practices | 96 ✅ |  |
+| SEO | 100 ✅ |  |
 
 ---
 
@@ -20,12 +20,12 @@
 
 | Metric | Value | Rating | Trend |
 |---|---|---|---|
-| First Contentful Paint (FCP) | N/A |  |  ↓275ms faster |
-| Largest Contentful Paint (LCP) | N/A |  |  ↓1395ms faster |
-| Total Blocking Time (TBT) | N/A |  |  ↓133ms faster |
-| Cumulative Layout Shift (CLS) | N/A |  |  → |
-| Speed Index | N/A |  | |
-| Time to Interactive (TTI) | N/A |  |  ↓1395ms faster |
+| First Contentful Paint (FCP) | 0.3 s | Good ✅ |  ↑289ms slower |
+| Largest Contentful Paint (LCP) | 1.4 s | Needs Improvement ⚠️ |  ↑1409ms slower |
+| Total Blocking Time (TBT) | 100 ms | Good ✅ |  ↑102ms slower |
+| Cumulative Layout Shift (CLS) | 0 | Good ✅ |  → |
+| Speed Index | 0.4 s | Good ✅ | |
+| Time to Interactive (TTI) | 1.4 s | Good ✅ |  ↑1409ms slower |
 | Interaction to Next Paint (INP) | N/A |  | |
 
 ---
@@ -34,11 +34,39 @@
 
 | Metric | Value |
 |---|---|
-| JS Execution Time | N/A |
-| Main Thread Work | N/A |
+| JS Execution Time | 0.2 s |
+| Main Thread Work | 0.5 s |
 | DOM Size | N/A |
-| Total Page Weight | N/A |
-| Network Requests | N/A |
+| Total Page Weight | Total size was 1,376 KiB |
+| Network Requests | 9 |
+
+---
+
+## Opportunities (Estimated Savings)
+
+1. **Reduce unused JavaScript** — _Est savings of 189 KiB_
+   > **Source:** `orbit-atlas-web/src/components/SatVisual.js, satWorker.js (Three.js tree-shaking — import only used classes)`
+
+---
+
+## Network Breakdown
+
+| Resource Type | Transfer Size |
+|---|---|
+| Image | 1058 KB |
+| Script | 305 KB |
+| Other | 9 KB |
+| Stylesheet | 1 KB |
+| Document | 1 KB |
+| Manifest | 1 KB |
+| **Total** | **1376 KB** |
+
+---
+
+## Accessibility Issues
+
+- [ ] **Document does not have a main landmark.** (1) — One main landmark helps screen reader users navigate a web page
+- [ ] **`[user-scalable="no"]` is used in the `<meta name="viewport">` element or the `[maximum-scale]` attribute is less than 5.** (1) — Disabling zooming is problematic for users with low vision who rely on screen magnification to properly see the contents of a web page
 
 ---
 
@@ -46,9 +74,11 @@
 
 > Read this file at the start of a session. Each item below maps to specific source files — pick the highest-priority unfixed item and implement it.
 
-### 1. [INFO] General
+### 1. [HIGH] Bundle / Unused JS
 
-No critical issues detected. Review the Opportunities section above for incremental gains.
+Est savings of 189 KiB potential savings from unused JavaScript. Tree-shake Three.js — import only `BufferGeometry`, `Points`, `PointsMaterial`, etc. instead of the full `three` package.
+
+**Files:** `orbit-atlas-web/src/components/SatVisual.js, orbit-atlas-web/src/satWorker.js`
 
 ---
 
