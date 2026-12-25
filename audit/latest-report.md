@@ -1,5 +1,5 @@
 # Orbit Atlas — Nightly Performance Audit
-**Date:** 2026-12-24
+**Date:** 2026-12-25
 **URL:** https://orbit-atlas.vercel.app/
 **Mode:** Desktop (Lighthouse 13.9.1)
 
@@ -9,10 +9,10 @@
 
 | Category | Score | Trend |
 |---|---|---|
-| Performance | 95 ✅ |  |
-| Accessibility | 70 ⚠️ |  |
-| Best Practices | 96 ✅ |  |
-| SEO | 100 ✅ |  |
+| Performance | 91 ✅ |  ↓4 |
+| Accessibility | 70 ⚠️ |  → |
+| Best Practices | 96 ✅ |  → |
+| SEO | 100 ✅ |  → |
 
 ---
 
@@ -20,12 +20,12 @@
 
 | Metric | Value | Rating | Trend |
 |---|---|---|---|
-| First Contentful Paint (FCP) | 0.3 s | Good ✅ |  ↑289ms slower |
-| Largest Contentful Paint (LCP) | 1.4 s | Needs Improvement ⚠️ |  ↑1409ms slower |
-| Total Blocking Time (TBT) | 100 ms | Good ✅ |  ↑102ms slower |
+| First Contentful Paint (FCP) | 0.4 s | Good ✅ |  ↑150ms slower |
+| Largest Contentful Paint (LCP) | 1.6 s | Needs Improvement ⚠️ |  ↑150ms slower |
+| Total Blocking Time (TBT) | 150 ms | Needs Improvement ⚠️ |  → |
 | Cumulative Layout Shift (CLS) | 0 | Good ✅ |  → |
-| Speed Index | 0.4 s | Good ✅ | |
-| Time to Interactive (TTI) | 1.4 s | Good ✅ |  ↑1409ms slower |
+| Speed Index | 0.7 s | Good ✅ | |
+| Time to Interactive (TTI) | 1.6 s | Good ✅ |  ↑150ms slower |
 | Interaction to Next Paint (INP) | N/A |  | |
 
 ---
@@ -34,10 +34,10 @@
 
 | Metric | Value |
 |---|---|
-| JS Execution Time | 0.2 s |
-| Main Thread Work | 0.5 s |
+| JS Execution Time | 0.3 s |
+| Main Thread Work | 0.7 s |
 | DOM Size | N/A |
-| Total Page Weight | Total size was 1,376 KiB |
+| Total Page Weight | Total size was 1,375 KiB |
 | Network Requests | 9 |
 
 ---
@@ -59,7 +59,7 @@
 | Stylesheet | 1 KB |
 | Document | 1 KB |
 | Manifest | 1 KB |
-| **Total** | **1376 KB** |
+| **Total** | **1375 KB** |
 
 ---
 
