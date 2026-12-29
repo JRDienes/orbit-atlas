@@ -1,5 +1,5 @@
 # Orbit Atlas — Nightly Performance Audit
-**Date:** 2026-12-28
+**Date:** 2026-12-29
 **URL:** https://orbit-atlas.vercel.app/
 **Mode:** Desktop (Lighthouse 13.9.1)
 
@@ -9,7 +9,7 @@
 
 | Category | Score | Trend |
 |---|---|---|
-| Performance | 96 ✅ |  ↑1 |
+| Performance | 96 ✅ |  → |
 | Accessibility | 70 ⚠️ |  → |
 | Best Practices | 96 ✅ |  → |
 | SEO | 100 ✅ |  → |
@@ -20,12 +20,12 @@
 
 | Metric | Value | Rating | Trend |
 |---|---|---|---|
-| First Contentful Paint (FCP) | 0.3 s | Good ✅ |  ↓55ms faster |
-| Largest Contentful Paint (LCP) | 1.5 s | Needs Improvement ⚠️ |  ↓55ms faster |
+| First Contentful Paint (FCP) | 0.3 s | Good ✅ |  → |
+| Largest Contentful Paint (LCP) | 1.4 s | Needs Improvement ⚠️ |  → |
 | Total Blocking Time (TBT) | 0 ms | Good ✅ |  → |
 | Cumulative Layout Shift (CLS) | 0 | Good ✅ |  → |
 | Speed Index | 0.4 s | Good ✅ | |
-| Time to Interactive (TTI) | 1.5 s | Good ✅ |  ↓55ms faster |
+| Time to Interactive (TTI) | 1.4 s | Good ✅ |  → |
 | Interaction to Next Paint (INP) | N/A |  | |
 
 ---
