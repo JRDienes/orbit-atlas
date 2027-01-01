@@ -1,4 +1,3 @@
-{"date":"2026-10-03","performance":0.6,"accessibility":0.68,"bestPractices":1,"seo":1,"fcp":435.58582,"lcp":790.04052,"tbt":3636,"cls":0.00178544548784403,"tti":28165.14992,"totalBytes":2236533}
 {"date":"2026-10-04","performance":0.6,"accessibility":0.68,"bestPractices":1,"seo":1,"fcp":378.45077,"lcp":799.32831,"tbt":3360.5,"cls":0.002818855470916149,"tti":28465.703800000003,"totalBytes":2240420}
 {"date":"2026-10-05","performance":0.59,"accessibility":0.68,"bestPractices":1,"seo":1,"fcp":465.87935000000004,"lcp":846.80505,"tbt":3928.4999999999995,"cls":0.001743901767212445,"tti":29131.211200000005,"totalBytes":2240242}
 {"date":"2026-10-06","performance":0.57,"accessibility":0.68,"bestPractices":1,"seo":1,"fcp":320.145,"lcp":1297.145,"tbt":5263.5,"cls":0.002831009890406561,"tti":29501.895000000004,"totalBytes":2240379}
@@ -87,3 +86,4 @@
 {"date":"2026-12-29","performance":0.96,"accessibility":0.7,"bestPractices":0.96,"seo":1,"fcp":300.456,"lcp":1420.4560000000001,"tbt":0,"cls":0,"tti":1420.4560000000001,"totalBytes":1408443}
 {"date":"2026-12-30","performance":null,"accessibility":null,"bestPractices":null,"seo":null,"fcp":0,"lcp":0,"tbt":0,"cls":0,"tti":0,"totalBytes":0}
 {"date":"2026-12-31","performance":0.93,"accessibility":0.7,"bestPractices":0.96,"seo":1,"fcp":444,"lcp":1564,"tbt":107,"cls":0,"tti":1564,"totalBytes":1408477}
+{"date":"2027-01-01","performance":0.91,"accessibility":0.7,"bestPractices":0.96,"seo":1,"fcp":313.175,"lcp":1433.175,"tbt":174,"cls":0,"tti":1433.1750000000002,"totalBytes":1408486}
