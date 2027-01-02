@@ -1,5 +1,5 @@
 # Orbit Atlas — Nightly Performance Audit
-**Date:** 2027-01-01
+**Date:** 2027-01-02
 **URL:** https://orbit-atlas.vercel.app/
 **Mode:** Desktop (Lighthouse 13.9.1)
 
@@ -9,7 +9,7 @@
 
 | Category | Score | Trend |
 |---|---|---|
-| Performance | 91 ✅ |  ↓2 |
+| Performance | 74 ⚠️ |  ↓17 |
 | Accessibility | 70 ⚠️ |  → |
 | Best Practices | 96 ✅ |  → |
 | SEO | 100 ✅ |  → |
@@ -20,12 +20,12 @@
 
 | Metric | Value | Rating | Trend |
 |---|---|---|---|
-| First Contentful Paint (FCP) | 0.3 s | Good ✅ |  ↓131ms faster |
-| Largest Contentful Paint (LCP) | 1.4 s | Needs Improvement ⚠️ |  ↓131ms faster |
-| Total Blocking Time (TBT) | 170 ms | Needs Improvement ⚠️ |  ↑67ms slower |
+| First Contentful Paint (FCP) | 0.3 s | Good ✅ |  → |
+| Largest Contentful Paint (LCP) | 1.4 s | Needs Improvement ⚠️ |  → |
+| Total Blocking Time (TBT) | 530 ms | Poor ❌ |  ↑355ms slower |
 | Cumulative Layout Shift (CLS) | 0 | Good ✅ |  → |
 | Speed Index | 0.5 s | Good ✅ | |
-| Time to Interactive (TTI) | 1.4 s | Good ✅ |  ↓131ms faster |
+| Time to Interactive (TTI) | 1.4 s | Good ✅ |  → |
 | Interaction to Next Paint (INP) | N/A |  | |
 
 ---
@@ -34,8 +34,8 @@
 
 | Metric | Value |
 |---|---|
-| JS Execution Time | 0.3 s |
-| Main Thread Work | 0.7 s |
+| JS Execution Time | 0.6 s |
+| Main Thread Work | 1.1 s |
 | DOM Size | N/A |
 | Total Page Weight | Total size was 1,375 KiB |
 | Network Requests | 9 |
@@ -53,7 +53,7 @@
 
 | Resource Type | Transfer Size |
 |---|---|
-| Image | 1059 KB |
+| Image | 1058 KB |
 | Script | 305 KB |
 | Other | 9 KB |
 | Stylesheet | 1 KB |
@@ -74,7 +74,13 @@
 
 > Read this file at the start of a session. Each item below maps to specific source files — pick the highest-priority unfixed item and implement it.
 
-### 1. [HIGH] Bundle / Unused JS
+### 1. [HIGH] TBT
+
+Total Blocking Time is 530 ms. Break large `postMessage` payloads from the satellite worker into smaller chunks so the main thread is never blocked > 50 ms.
+
+**Files:** `orbit-atlas-web/src/satWorker.js`
+
+### 2. [HIGH] Bundle / Unused JS
 
 Est savings of 189 KiB potential savings from unused JavaScript. Tree-shake Three.js — import only `BufferGeometry`, `Points`, `PointsMaterial`, etc. instead of the full `three` package.
 
